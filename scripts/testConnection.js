@@ -85,9 +85,6 @@ async function testGoogleSheets() {
     console.log(
       `🔍 Service account key length: ${serviceAccountKey.length} characters`
     );
-    console.log(
-      `🔍 First 50 characters: ${serviceAccountKey.substring(0, 50)}...`
-    );
 
     // Try to parse the JSON
     let credentials;

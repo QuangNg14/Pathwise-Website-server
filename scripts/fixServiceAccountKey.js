@@ -22,10 +22,6 @@ function validateAndFixServiceAccountKey() {
 
   const rawKey = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
   console.log(`📊 Raw key length: ${rawKey.length} characters`);
-  console.log(`📊 First 100 characters: ${rawKey.substring(0, 100)}...`);
-  console.log(
-    `📊 Last 50 characters: ...${rawKey.substring(rawKey.length - 50)}`
-  );
 
   // Clean the key
   const cleanedKey = rawKey.trim();
