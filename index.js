@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
 const connectDB = require("./config/dbConfig");
 const formRoutes = require("./routes/formRoutes");
 
@@ -36,6 +37,12 @@ app.use(express.urlencoded({ extended: true }));
 
 // Database connection
 connectDB();
+
+// For uptime checks: 503 while applications could not be saved.
+app.get("/healthz", (req, res) => {
+  const ok = mongoose.connection.readyState === mongoose.ConnectionStates.connected;
+  res.status(ok ? 200 : 503).json({ ok });
+});
 
 // Routes
 app.use("/api/forms", formRoutes);

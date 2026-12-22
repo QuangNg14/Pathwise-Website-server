@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongo:
+        image: mongo:8
+        ports: ["27017:27017"]
+    env:
+      MONGO_URI: mongodb://127.0.0.1:27017/ci
+      # Placeholders: this job never uploads a file.
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ci
+      AWS_SECRET_ACCESS_KEY: ci
+      FILES_BUCKET_NAME: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Server starts and reaches the database
+        run: |
+          node index.js &
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:5001/healthz
+      - name: Incomplete application is refused
+        run: |
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' -F fullName=CI http://127.0.0.1:5001/api/forms/submit)
+          test "$status" = 400
