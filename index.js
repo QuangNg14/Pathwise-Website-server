@@ -7,6 +7,9 @@ const formRoutes = require("./routes/formRoutes");
 
 const app = express();
 
+// One hosting proxy (Render) sits in front, so the client IP is the last X-Forwarded-For hop.
+app.set("trust proxy", 1);
+
 // Middleware for CORS
 const allowedOrigins = [
   "http://localhost:3000", // Local development frontend
