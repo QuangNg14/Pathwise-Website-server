@@ -7,6 +7,8 @@ const Form = require("../models/Form");
 
 // Google Sheets configuration
 const SPREADSHEET_ID = process.env.GOOGLE_SPREADSHEET_ID;
+// The resume files are private: this page opens them for signed-in admins of the website.
+const RESUME_PAGE = "https://www.thepathwise.org/admin/resumes";
 const SHEET_NAME =
   process.env.GOOGLE_SHEET_NAME || "Mentee Applications Tracking Batch 5/2025";
 
@@ -89,7 +91,7 @@ function formatDataForSheets(forms) {
         form.linkedin || "", // Added linkedin field
         form.leetcode || "",
         form.github || "",
-        form.resumeUrl || "",
+        form.resumeUrl ? `${RESUME_PAGE}/${form._id}` : "",
         form.waitlistConsideration || "No",
         form.message || "", // Added message field
         form.createdAt ? form.createdAt.toISOString() : "",
